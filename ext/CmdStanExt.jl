@@ -8,6 +8,8 @@ using RegressionAndOtherStoriesDHMCPlutoSupport: estimparam, dhmc_elapsed
 import RegressionAndOtherStoriesDHMCPlutoSupport: posterior_df, fit_summary, distr, loglik,
     plot_model_coef, compare_with_stan
 using RegressionAndOtherStoriesDHMCPlutoSupport.DataFrames
+# Explicit, as NamedTupleTools (re-exported by the package) also exports select
+using RegressionAndOtherStoriesDHMCPlutoSupport.DataFrames: select, select!
 using RegressionAndOtherStoriesDHMCPlutoSupport.Distributions: Normal, MvNormal
 using CmdStan
 

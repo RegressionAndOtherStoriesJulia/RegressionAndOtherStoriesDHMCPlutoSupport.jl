@@ -25,7 +25,8 @@ module RegressionAndOtherStoriesDHMCPlutoSupport
 
 using Reexport
 
-@reexport using CSV, DataFrames, Distributions
+@reexport using CSV, DataFrames, Distributions, CategoricalArrays
+@reexport using DelimitedFiles, Unicode, OrderedCollections, DataStructures, NamedTupleTools, Dates
 @reexport using StatsBase, Statistics, Random, LinearAlgebra
 @reexport using NamedArrays, KernelDensity, LaTeXStrings, Graphs
 @reexport using DynamicHMC, LogDensityProblems, TransformVariables, TransformedLogDensities
@@ -38,7 +39,6 @@ using MCMCDiagnosticTools: ess_rhat
 import ForwardDiff
 import ReverseDiff
 import Optim
-using CategoricalArrays: CategoricalArrays
 using DocStringExtensions: SIGNATURES
 
 """
