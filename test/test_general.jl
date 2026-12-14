@@ -78,3 +78,17 @@ end
     ndf = DataFrame(a = [0.0, 1.0], b = [[1.0], [1.0]])
     @test logprob(ndf, x, y, [1.0, 2.0], 1) ≈ lp
 end
+
+@testset "jitter, zscore_transform, errorbars, nested_column_to_array" begin
+    @test all(abs.(jitter.(zeros(100), 0.1)) .<= 0.1)
+    z, unz = zscore_transform([1.0, 2.0, 3.0])
+    @test z([1.0, 2.0, 3.0]) ≈ [-1.0, 0.0, 1.0]
+    @test unz(z([1.0, 5.0])) ≈ [1.0, 5.0]
+    df = DataFrame(a = randn(Xoshiro(1), 1000), b = 1 .+ randn(Xoshiro(2), 1000))
+    em = errorbars_mean(df)
+    @test em.parameters == ["a", "b"] && isapprox(em.estimate[2], 1; atol = 0.1)
+    ed = errorbars_draws(df)
+    @test ed.parameters == ["a", "b"] && isapprox(ed.mad_sd[1], 1; atol = 0.1)
+    nested = DataFrame(v = [[1.0, 2.0], [3.0, 4.0]])
+    @test nested_column_to_array(nested, :v) == [1.0 2.0; 3.0 4.0]
+end

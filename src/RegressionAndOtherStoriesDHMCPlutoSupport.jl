@@ -108,6 +108,10 @@ include("comparison/sample_dataframe.jl")
 
 # Shared notebook code
 include("general/summary_value.jl")
+include("general/jitter.jl")
+include("general/zscore_transform.jl")
+include("general/errorbars.jl")
+include("general/nested_columns.jl")
 include("comparison/compare_models.jl")
 include("notebook/layout.jl")
 
