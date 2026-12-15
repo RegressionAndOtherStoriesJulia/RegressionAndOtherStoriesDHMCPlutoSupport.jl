@@ -26,9 +26,8 @@ jobs:
         os:
           - ubuntu-latest
     steps:
-      # Until RegressionAndOtherStories.jl v2 and StatisticalRethinking.jl v6 are
-      # registered, Project.toml finds them next to this package through [sources]:
-      # check out all three side by side.
+      # Until RegressionAndOtherStories.jl v2 is registered, Project.toml finds it
+      # next to this package through [sources]: check out both side by side.
       - uses: actions/checkout@v4
         with:
           path: RegressionAndOtherStoriesDHMCPlutoSupport
@@ -37,11 +36,6 @@ jobs:
           repository: RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl
           ref: v2
           path: RegressionAndOtherStories
-      - uses: actions/checkout@v4
-        with:
-          repository: StatisticalRethinkingJulia/StatisticalRethinking.jl
-          ref: v6
-          path: StatisticalRethinking
       - uses: julia-actions/setup-julia@v2
         with:
           version: ${{ matrix.version }}

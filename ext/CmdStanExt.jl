@@ -3,7 +3,7 @@ module CmdStanExt
 # The part of RegressionAndOtherStoriesDHMCPlutoSupport that needs CmdStan.jl, loaded
 # with `using CmdStan` (in the notebooks: when `compare_stan` is true). The
 # methods for CmdStan.jl results (posterior_df, fit_summary, distr, loglik) are in
-# StatisticalRethinking.jl's own CmdStan extension.
+# RegressionAndOtherStories.jl's own CmdStan extension.
 
 using RegressionAndOtherStoriesDHMCPlutoSupport
 using RegressionAndOtherStoriesDHMCPlutoSupport: dhmc_elapsed

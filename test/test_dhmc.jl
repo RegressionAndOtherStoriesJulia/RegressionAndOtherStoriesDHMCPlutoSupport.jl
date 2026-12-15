@@ -70,29 +70,22 @@ loglik_terms(m::TestModel, θ) = [logpdf(Normal(θ.mu, θ.sigma), y) for y in m.
         @test distr(q) isa Normal
         @test size(posterior_df(q; draws = 10)) == (10, 1)
 
-        # m4.1 (chapter 4): book: mu 154.61 (sd 0.41), sigma 7.73 (sd 0.29)
-        howell = CSV.read(sr_datadir("Howell1.csv"), DataFrame)
-        h = howell[howell.age .>= 18, :height]
-        m4_1(θ) = logpdf(Normal(178, 20), θ.mu) + logpdf(Uniform(0, 50), θ.sigma) +
-            loglikelihood(Normal(θ.mu, θ.sigma), h)
-        q = dhmc_quap(m4_1, as((mu = asℝ, sigma = as(Real, 0, 50))); init = (mu = 170.0, sigma = 10.0))
-        @test q.names == ["mu", "sigma"]
-        @test q.mode ≈ [154.61, 7.73] atol = 0.01
-        @test sqrt.([q.vcov[1, 1], q.vcov[2, 2]]) ≈ [0.41, 0.29] atol = 0.01
+        # Election and economy (ROS chapter 7), vote ~ a + b * growth with flat
+        # priors: the mode is the least-squares fit with sigma = sqrt(RSS / n), and
+        # the Laplace covariance is sigma² (X'X)⁻¹ for (a, b) and sigma² / 2n for sigma
+        hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
+        hx, hy = hibbs.growth, hibbs.vote; hn = length(hy)
+        X = [ones(hn) hx]; ab = X \ hy; s = sqrt(sum(abs2, hy - X * ab) / hn)
+        V = s^2 * inv(X' * X)
+        hib(θ) = logpdf(Normal(0, 1000), θ.a) + logpdf(Normal(0, 1000), θ.b) +
+            logpdf(Uniform(0, 50), θ.sigma) + loglikelihood(Normal(0, 1), (hy .- θ.a .- θ.b .* hx) ./ θ.sigma) -
+            hn * log(θ.sigma)
+        q = dhmc_quap(hib, as((a = asℝ, b = asℝ, sigma = as(Real, 0, 50))); init = (a = 40.0, b = 1.0, sigma = 10.0))
+        @test q.names == ["a", "b", "sigma"]
+        @test q.mode ≈ [ab; s] rtol = 1e-3
+        @test sqrt.([q.vcov[1, 1], q.vcov[2, 2], q.vcov[3, 3]]) ≈ sqrt.([V[1, 1], V[2, 2], s^2 / 2hn]) rtol = 1e-2
         @test distr(q) isa MvNormal
-
-        # m4.3 (chapter 4): from this init, optimizing without the Jacobian
-        # alone stops at the bound sigma = 50. Book: a 154.60 (0.27),
-        # b 0.90 (0.04), sigma 5.07 (0.19)
-        w = howell[howell.age .>= 18, :weight]; x̄ = mean(w)
-        m4_3(θ) = logpdf(Normal(178, 20), θ.a) + logpdf(LogNormal(0, 1), θ.b) +
-            logpdf(Uniform(0, 50), θ.sigma) +
-            sum(logpdf(Normal(θ.a + θ.b * (w[i] - x̄), θ.sigma), h[i]) for i in eachindex(h))
-        q3 = dhmc_quap(m4_3, as((a = asℝ, b = asℝ₊, sigma = as(Real, 0, 50)));
-            init = (a = 178.0, b = 1.0, sigma = 10.0))
-        @test q3.mode ≈ [154.60, 0.90, 5.07] atol = 0.01
-        @test sqrt.([q3.vcov[i, i] for i in 1:3]) ≈ [0.27, 0.04, 0.19] atol = 0.005
-        @test RegressionAndOtherStoriesDHMCPlutoSupport.quap_summary(q).parameters == ["mu", "sigma"]
+        @test RegressionAndOtherStoriesDHMCPlutoSupport.quap_summary(q).parameters == ["a", "b", "sigma"]
         @test occursin("Quadratic approximation", sprint(show, MIME"text/plain"(), q))
 
         r_init = dhmc_sample(m, t; ndraws = 200, nchains = 1, rng = Xoshiro(3),

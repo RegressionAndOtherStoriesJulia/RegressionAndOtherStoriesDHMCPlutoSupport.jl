@@ -13,8 +13,7 @@ Stan (through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7) remains 
 check a translation against the original: CmdStan.jl is a weak dependency, loaded only
 when a notebook compares with Stan (`using CmdStan`).
 
-The datasets and the general functions come from RegressionAndOtherStories.jl (and
-through it StatisticalRethinking.jl); this package adds only the DynamicHMC.jl code.
+The datasets and the general functions come from RegressionAndOtherStories.jl; this package adds only the DynamicHMC.jl code.
 
 ## Installation
 
@@ -35,10 +34,9 @@ CmdStan.jl README. The DynamicHMC.jl models need neither.
 `using RegressionAndOtherStoriesDHMCPlutoSupport` loads:
 
 * [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl)
-  v2: the datasets (`ros_datadir`, `arm_datadir`) and `jitter`, and through it
-  [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl)
-  v6 with the general functions: `model_summary`, `summary_value`, `hpdi`, `PI`, `link`,
-  `lppd`, `psisloo`, `waic`, `pk_qualify`, `compare_models`, `compare_posteriors`,
+  v2: the datasets (`ros_datadir`, `arm_datadir`), `jitter` and the general functions:
+  `model_summary`, `summary_value`, `link`, `lppd`, `psisloo`, `waic`, `pk_qualify`,
+  `compare_posteriors`, `getellipsepoints`,
   `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions
   (`binomial_logit_lpmf`, `poisson_log_lpmf`, `categorical_logit_lpmf`,
   `neg_binomial_2_log_lpmf`, `ordered_logistic_lpmf`), `logistic`, `log1pexp`, …, and,
