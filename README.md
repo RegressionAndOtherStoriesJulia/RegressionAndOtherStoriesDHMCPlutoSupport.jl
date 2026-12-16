@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl/actions/workflows/CI.yml)
 
-> **Status:** version 0.2.0, not yet registered. It builds on RegressionAndOtherStories.jl v2, which will be registered first.
-
 The package the RegressionAndOtherStoriesDHMCPluto.jl notebooks load. They work through
 *Regression and Other Stories* (ROS) with Pluto, using
 [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) for the models. The models are
@@ -17,12 +15,9 @@ The datasets and the general functions come from RegressionAndOtherStories.jl; t
 
 ## Installation
 
-Until it is registered, the RegressionAndOtherStoriesDHMCPluto notebooks use a clone in `~/.julia/dev`
-next to that project, which finds it there through `[sources]`:
-
-```
-$ cd ~/.julia/dev
-$ git clone https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl.git RegressionAndOtherStoriesDHMCPlutoSupport
+```julia
+julia> using Pkg
+julia> Pkg.add("RegressionAndOtherStoriesDHMCPlutoSupport")
 ```
 
 This package needs Julia 1.11 or later. Running the Stan version of a model also needs
@@ -112,6 +107,15 @@ using CausalInference
 dag_6_1 = DAG("dag{ U [unobserved]; X -> Y; X <- U <- A -> C -> Y; U -> B <- C }")
 adjustment_sets(dag_6_1, :X, :Y)      # [[:A], [:C]]
 ```
+
+## Versions
+
+### Version 0.1.0
+
+1. First registered version. The package the RegressionAndOtherStoriesDHMCPluto notebooks load: the DynamicHMC.jl code
+   for the translated models, `compare_with_stan` (with CmdStan.jl loaded) and the
+   re-exported RegressionAndOtherStories.jl v2, which holds the datasets and the
+   general functions.
 
 ## Issues, comments and questions
 
