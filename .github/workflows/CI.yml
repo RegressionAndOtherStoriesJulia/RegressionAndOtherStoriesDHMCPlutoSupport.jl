@@ -63,4 +63,5 @@ jobs:
       - uses: julia-actions/julia-docdeploy@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+          # The repo's deploy key (the one CompatHelper uses)
+          DOCUMENTER_KEY: ${{ secrets.COMPATHELPER_PRIV }}

@@ -29,3 +29,7 @@ jobs:
       - uses: JuliaRegistries/TagBot@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # Tags over SSH with the repo's deploy key (the one CompatHelper uses), so a tag
+          # of a commit that changes .github/workflows can be pushed, and the tag push
+          # starts the docs job
+          ssh: ${{ secrets.COMPATHELPER_PRIV }}
