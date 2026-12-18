@@ -1,0 +1,11 @@
+[deps]
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+RegressionAndOtherStoriesDHMCPlutoSupport = "e93888ab-2ce4-4d8a-8fe2-b2e43e277f58"
+
+[sources]
+RegressionAndOtherStoriesDHMCPlutoSupport = {path = ".."}
+
+[compat]
+CmdStan = "7"
+Documenter = "1"
