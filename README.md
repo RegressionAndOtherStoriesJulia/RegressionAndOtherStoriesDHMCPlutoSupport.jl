@@ -33,6 +33,11 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 
 ## Versions
 
+### Version 0.1.1
+
+1. Documentation: a [docs site](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesDHMCPlutoSupport.jl/stable/) with the contents, an example and the functions; the README is a summary.
+2. The `compare_with_stan` docstring links to `compare_posteriors` in the RegressionAndOtherStories.jl documentation. The code is unchanged.
+
 ### Version 0.1.0
 
 1. First registered version. The package the RegressionAndOtherStoriesDHMCPluto notebooks load: the DynamicHMC.jl code

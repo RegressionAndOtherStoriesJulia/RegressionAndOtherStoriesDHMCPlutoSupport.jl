@@ -1,6 +1,6 @@
 name = "RegressionAndOtherStoriesDHMCPlutoSupport"
 uuid = "e93888ab-2ce4-4d8a-8fe2-b2e43e277f58"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
