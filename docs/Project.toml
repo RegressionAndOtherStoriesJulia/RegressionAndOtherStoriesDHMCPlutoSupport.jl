@@ -9,3 +9,4 @@ RegressionAndOtherStoriesDHMCPlutoSupport = {path = ".."}
 [compat]
 CmdStan = "7"
 Documenter = "1"
+RegressionAndOtherStoriesDHMCPlutoSupport = "0.1"
