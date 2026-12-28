@@ -1,5 +1,9 @@
 # RegressionAndOtherStoriesDHMCPlutoSupport.jl: versions
 
+## Version 0.2.0
+
+1. Breaking: uses RegressionAndOtherStories.jl v3, which no longer has `arm_datadir` and the datasets of Gelman and Hill's ARM book. They are in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). The code of this package is unchanged.
+
 ## Version 0.1.2
 
 1. Compat: Optim 1.13.3 or later. Optim 1.12.0 and 1.13.0–1.13.2 fail in `dhmc_quap` with the current LineSearches and NLSolversBase.

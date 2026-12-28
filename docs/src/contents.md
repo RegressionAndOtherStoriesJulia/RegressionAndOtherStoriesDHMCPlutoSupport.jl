@@ -3,7 +3,7 @@
 `using RegressionAndOtherStoriesDHMCPlutoSupport` loads:
 
 * [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl)
-  v2 (see its [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/) page): the datasets (`ros_datadir`, `arm_datadir`), `jitter` and the general functions:
+  v3 (see its [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/) page): the datasets (`ros_datadir`), `jitter` and the general functions:
   `model_summary`, `summary_value`, `link`, `lppd`, `psisloo`, `waic`, `pk_qualify`,
   `compare_posteriors`, `getellipsepoints`,
   `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions
