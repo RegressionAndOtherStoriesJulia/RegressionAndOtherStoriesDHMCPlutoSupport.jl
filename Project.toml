@@ -1,6 +1,6 @@
 name = "RegressionAndOtherStoriesDHMCPlutoSupport"
 uuid = "e93888ab-2ce4-4d8a-8fe2-b2e43e277f58"
-version = "0.1.2"
+version = "0.2.0"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
@@ -45,7 +45,7 @@ NamedTupleTools = "0.14"
 Optim = "1.13.3, 2"
 OrderedCollections = "1.4.1"
 Reexport = "1.2.2"
-RegressionAndOtherStories = "2"
+RegressionAndOtherStories = "3"
 ReverseDiff = "1.18.11"
 Test = "1"
 TransformedLogDensities = "1"
